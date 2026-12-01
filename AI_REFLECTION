@@ -1,0 +1,9 @@
+# AI Reflection: Lab 9
+
+**Tools:** I used Claude only. I used it to explain what the `srand` seeding line does, to review my plan, and to review my finished code. I wrote the plan and the loops myself before asking for feedback.
+
+**One decision:** In my plan, I wanted to reverse the array by setting the first element equal to the last element. Claude pointed out that this overwrites the first value, so both ends would end up holding the same number. I rejected my idea and accepted the temp-variable swap. I also accepted the suggestion to loop only while `i < SIZE / 2`, because going further would swap everything back to the original order. I also changed `+ 1` to `+ MIN` in my random formula, since it only worked because `MIN` happened to be 1.
+
+**A specific check:** For my final random run, the program printed `96 23 4 65 12 46 35 64 86 25`. I wrote the expected reverse, `25 86 64 35 46 12 65 4 23 96`, from that printed array before reading the output. The printed result matched at every position. This showed the reversal works on random data and not only on the fixed test arrays. I also tested `SIZE` 9, 4, and 1 to cover odd, even, and single-element cases.
+
+**Learning:** I can now randomly populate an array of any size I want and reverse it in place with swaps. I still need to practice writing the seeding line by hand instead of copying it: `unsigned int seed = static_cast<unsigned int>(time(nullptr));` followed by `srand(seed);`. I'm practicing it from memory by building it in order: the variable, the type conversion, then `time(nullptr)`.
